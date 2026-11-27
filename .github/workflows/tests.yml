@@ -15,8 +15,13 @@ jobs:
         with:
           gradle-version: '9.6.0'
       - run: gradle clean test  # прогон тестов
-      - uses: actions/upload-artifact@v7
+      - name: Upload Allure results
+        uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: allure-results  # после прогона: отчёт и артефакты
+          name: allure-results
           path: build/allure-results
+      - name: Allure GitHub report
+        uses: allure-community/allure-github-actions@v2
+        with:
+          json_dir: build/allure-results

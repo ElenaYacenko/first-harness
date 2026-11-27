@@ -37,4 +37,7 @@ test {  // таск прогона: раннер, агент, логи, отчё
     ).singleFile.absolutePath
     reports.html.required = true  // явная настройка HTML-отчёта
     reports.junitXml.required = true
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
 }
