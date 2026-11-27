@@ -21,7 +21,11 @@ jobs:
         with:
           name: allure-results
           path: build/allure-results
-      - name: Allure GitHub report
-        uses: allure-community/allure-github-actions@v2
+      - name: Allure report
+        uses: simple-elf/allure-report-action@v1.7
+        if: always()
         with:
-          json_dir: build/allure-results
+          allure_results: build/allure-results
+          gh_pages: gh-pages
+          allure_report: allure-report
+          keep_reports: 10
